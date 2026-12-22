@@ -1,6 +1,6 @@
 name: Build Voice Studio BD APK
-dir=$(dirname ...
-    echo 'android { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }' >> "$dir/app/build.gradle.kts"
+#- dir=$(dirname ...
+   #- echo 'android { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }' >> "$dir/app/build.gradle.kts"
 on:
   workflow_dispatch:
   push:
