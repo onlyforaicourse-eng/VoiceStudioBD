@@ -1,6 +1,5 @@
 name: Build Voice Studio BD APK
-#- dir=$(dirname ...
-   #- echo 'android { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }' >> "$dir/app/build.gradle.kts"
+
 on:
   workflow_dispatch:
   push:
@@ -15,8 +14,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      #- uses: android-actions/setup-android@v3
-      #- run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -24,6 +21,8 @@ jobs:
         run: |
           unzip -q ./*.zip -d src
           dir=$(dirname "$(find src -name settings.gradle.kts | head -n 1)")
+          cp MainActivity.kt "$dir/app/src/main/java/com/unique/voicestudiobd/MainActivity.kt"
+          echo 'android { compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 } }' >> "$dir/app/build.gradle.kts"
           gradle -p "$dir" --no-daemon assembleDebug
       - uses: actions/upload-artifact@v4
         with:
